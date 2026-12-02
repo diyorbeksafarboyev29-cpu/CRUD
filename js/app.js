@@ -9,6 +9,30 @@ closeBtnEl.addEventListener("click", () => {
   modalEl.classList.add("hidden");
 });
 
+let darkEl = document.querySelector(".dark");
+let lightEl = document.querySelector(".light");
+let mode = localStorage.getItem("mode") || "light";
+
+if (mode == "light") {
+  document.body.classList.remove("dark-mode");
+} else if (mode == "dark") {
+  document.body.classList.add("dark-mode");
+}
+lightEl.classList.add("hidden");
+console.log(mode);
+darkEl.addEventListener("click", () => {
+  document.body.classList.add("dark-mode");
+  localStorage.setItem("mode", "dark");
+  darkEl.classList.add("hidden");
+  lightEl.classList.remove("hidden");
+});
+lightEl.addEventListener("click", () => {
+  document.body.classList.remove("dark-mode");
+  localStorage.setItem("mode", "light");
+  lightEl.classList.add("hidden");
+  darkEl.classList.remove("hidden");
+});
+
 modalEl.addEventListener("click", (e) => {
   if (e.target === modalEl) {
     modalEl.classList.add("hidden");

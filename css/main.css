@@ -1,3 +1,8 @@
+:root {
+  --primary-color: #ffffff;
+  --secondary-color: black;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -20,6 +25,36 @@ button {
   border: none;
 }
 
+body {
+  height: 100vh;
+  background-color: var(--primary-color);
+}
+
+.dark-mode {
+  --primary-color: black;
+  --secondary-color: #ffffff;
+}
+
+.btn {
+  background-color: transparent;
+  color: var(--secondary-color);
+}
+.moon {
+  color: white;
+  /* background-color: white; */
+}
+.sun {
+  width: 20px;
+  height: 20px;
+  color: white;
+}
+img {
+  color: white;
+}
+.hidden {
+  display: none;
+}
+
 .container {
   width: 100%;
   max-width: 1240px;
@@ -27,17 +62,19 @@ button {
   margin-right: auto;
   padding-left: 10px;
   padding-right: 10px;
+  /* color: var(--secondary-color); */
 }
 
 header {
   padding: 20px;
-  background-color: rgba(32, 0, 128, 0.738);
+  background-color: #1d4ed8;
 }
 
 nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background-color: #1d4ed8;
 
   a {
     color: white;
@@ -49,6 +86,7 @@ nav {
 .logo a {
   font-size: 30px;
   font-weight: 700;
+  /* color: var(--secondary-color); */
 }
 
 .links {

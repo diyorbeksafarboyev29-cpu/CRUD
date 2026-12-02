@@ -6,10 +6,37 @@ const btnEl = document.querySelector(".add-user");
 const closeBtnEl = document.querySelector(".modal__close");
 const formEl = document.querySelector("#addStudentForm");
 
+let darkEl = document.querySelector(".dark");
+// console.log(darkEl);
+let lightEl = document.querySelector(".light");
+// console.log(lightEl);
+lightEl.classList.add("hidden");
+
 btnEl.addEventListener("click", () => {
   modalEl.classList.remove("hidden");
 });
+let mode = localStorage.getItem("mode") || "light";
+if (mode == "dark") {
+  document.body.classList.remove("dark-mode");
+  lightEl.classList.add("hidden");
+} else if (mode == "light") {
+  // darkEl.classList.add("hidden");
+  document.body.classList.add("dark-mode");
+}
+// console.log(mode);
+darkEl.addEventListener("click", () => {
+  document.body.classList.add("dark-mode");
+  localStorage.setItem("mode", "light");
+  lightEl.classList.remove("hidden");
+  darkEl.classList.add("hidden");
+});
 
+lightEl.addEventListener("click", () => {
+  document.body.classList.remove("dark-mode");
+  localStorage.setItem("mode", "dark");
+  lightEl.classList.add("hidden");
+  darkEl.classList.remove("hidden");
+});
 closeBtnEl.addEventListener("click", () => {
   modalEl.classList.add("hidden");
 });
